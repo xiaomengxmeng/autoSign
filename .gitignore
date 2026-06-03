@@ -1,0 +1,19 @@
+# Browser profiles (contains login state, cookies)
+browser-profile/
+profiles/
+
+# Screenshots
+screenshots/
+
+# Trae config
+.trae/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
