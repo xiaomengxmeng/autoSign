@@ -2,6 +2,10 @@
 $ProfilesDir = Join-Path $PSScriptRoot "profiles"
 $ScreenshotsDir = Join-Path $PSScriptRoot "screenshots"
 
+# Fix encoding: agent-browser outputs UTF-8, PowerShell must decode as UTF-8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 if (-not (Test-Path $ScreenshotsDir)) {
     New-Item -ItemType Directory -Path $ScreenshotsDir -Force | Out-Null
 }
@@ -21,11 +25,6 @@ foreach ($account in $accounts) {
     $Timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
     $ScreenshotBefore = Join-Path $ScreenshotsDir "$account-before-$Timestamp.png"
     $ScreenshotAfter = Join-Path $ScreenshotsDir "$account-after-$Timestamp.png"
-
-    # Kill all Chrome and daemon processes to ensure clean profile switch
-    Stop-Process -Name chrome -Force -ErrorAction SilentlyContinue
-    Stop-Process -Name agent-browser-win32-x64 -Force -ErrorAction SilentlyContinue
-    Start-Sleep -Seconds 2
 
     # Open browser with profile
     agent-browser --profile $ProfilePath open $URL

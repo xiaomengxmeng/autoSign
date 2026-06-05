@@ -8,6 +8,10 @@ $URL = "https://card-game.yuimeta.com/draw"
 $ProfilePath = Join-Path $PSScriptRoot "profiles\$Account"
 $ScreenshotsDir = Join-Path $PSScriptRoot "screenshots"
 
+# Fix encoding: agent-browser outputs UTF-8, PowerShell must decode as UTF-8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 if (-not (Test-Path $ScreenshotsDir)) {
     New-Item -ItemType Directory -Path $ScreenshotsDir -Force | Out-Null
 }
